@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ali — Creative Themes & Websites</title>
+  <meta name="description" content="Portfolio of Ali — themes, website templates, and custom website builds." />
+  <meta property="og:title" content="Ali — Creative Themes & Websites" />
+  <meta property="og:description" content="Browse my latest themes, website templates, and live client sites." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E✨%3C/text%3E%3C/svg%3E"/>
+  <style>
+    :root{
+      --bg:#0b0f1a;        /* dark navy */
+      --panel:#0f172a;     /* slate-900 */
+      --muted:#94a3b8;     /* slate-400 */
+      --text:#e2e8f0;      /* slate-200 */
+      --brand:#22d3ee;     /* cyan-400 */
+      --brand-2:#818cf8;   /* indigo-400 */
+      --ring: rgba(34,211,238,.35);
+      --radius:18px;
+      --shadow:0 10px 30px rgba(2,8,23,.4);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg),#0b1320);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin-inline:auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(11,15,26,.9),rgba(11,15,26,.6));backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,.12)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo .dot{width:12px;height:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:999px;box-shadow:0 0 0 6px rgba(34,211,238,.12)}
+    .nav a.btn{padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0f1a;font-weight:700;box-shadow:var(--shadow)}
+
+    /* mobile menu */
+    .menu{display:flex;gap:18px;align-items:center}
+    .hamb{display:none}
+    @media (max-width:800px){
+      .menu{display:none}
+      .hamb{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(148,163,184,.2);padding:10px 12px;border-radius:12px;cursor:pointer}
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:48px 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(148,163,184,.25);border-radius:999px;color:var(--muted)}
+    .title{font-size:clamp(28px,6vw,56px);line-height:1.1;margin:12px 0}
+    .subtitle{color:var(--muted);max-width:60ch}
+    .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .cta .primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0f1a;font-weight:800;padding:14px 18px;border-radius:14px;box-shadow:var(--shadow)}
+    .cta .ghost{border:1px solid rgba(148,163,184,.3);padding:14px 18px;border-radius:14px;color:var(--text)}
+    .hero-card{background:radial-gradient(1200px 600px at 40% -200px,rgba(34,211,238,.25),transparent),var(--panel);border:1px solid rgba(148,163,184,.12);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .mini{background:rgba(2,8,23,.5);border:1px solid rgba(148,163,184,.1);border-radius:14px;padding:14px}
+    .mini h4{margin:0 0 6px}
+    .mini p{margin:0;color:var(--muted);font-size:14px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.hero-grid{grid-template-columns:1fr}}
+
+    /* Section heading */
+    .section{padding:28px 0}
+    .section h2{font-size:clamp(22px,4vw,36px);margin:0 0 6px}
+    .section p.lead{margin:0 0 20px;color:var(--muted)}
+
+    /* Filters */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 22px}
+    .chip{padding:8px 12px;border:1px solid rgba(148,163,184,.25);border-radius:999px;color:var(--muted);cursor:pointer}
+    .chip.active{border-color:transparent;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0f1a;font-weight:700}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid rgba(148,163,184,.12);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(2,8,23,.55)}
+    .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+    .pill{position:absolute;top:10px;left:10px;padding:6px 10px;border-radius:999px;background:rgba(2,8,23,.6);border:1px solid rgba(148,163,184,.25);font-size:12px}
+    .body{padding:14px 14px 16px;display:grid;gap:8px}
+    .body h3{margin:0;font-size:18px}
+    .body p{margin:0;color:var(--muted)}
+    .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,.25)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#0b0f1a;font-weight:800}
+
+    /* About & Contact */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media (max-width:900px){.about{grid-template-columns:1fr}}
+    .panel{background:var(--panel);border:1px solid rgba(148,163,184,.12);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:800px){.contact-grid{grid-template-columns:1fr}}
+    .field{display:grid;gap:6px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0b1220;border:1px solid rgba(148,163,184,.2);color:var(--text);outline:2px solid transparent;outline-offset:2px}
+    input:focus,textarea:focus{outline-color:var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{border-top:1px solid rgba(148,163,184,.12);margin-top:32px}
+    .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);padding:22px 0}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top" aria-label="Ali – home">
+      <span class="dot"></span>
+      <span>Ali — Creative</span>
+    </a>
+    <nav class="menu" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#contact">Hire Me</a>
+    </nav>
+    <button class="hamb" aria-label="Open menu" onclick="document.querySelector('.menu').style.display = document.querySelector('.menu').style.display==='flex' ? 'none' : 'flex'">☰ Menu</button>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <span class="badge">🚀 Themes • Templates • Websites</span>
+      <h1 id="hero-title" class="title">I build clean, fast <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">themes & websites</span> that convert.</h1>
+      <p class="subtitle">Need a CodeCanyon-ready script, a ThemeForest-grade template, or a custom site for your brand? I design, code, and ship pixel-perfect work with documentation and support.</p>
+      <div class="cta">
+        <a class="primary" href="#work">See My Work</a>
+        <a class="ghost" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div class="mini">
+          <h4>✅ Production Ready</h4>
+          <p>Clean, commented code with docs and support.</p>
+        </div>
+        <div class="mini">
+          <h4>⚡ Performance</h4>
+          <p>Responsive, accessible, and lighthouse-optimized.</p>
+        </div>
+        <div class="mini">
+          <h4>🧩 Reusable</h4>
+          <p>Modular components for fast customization.</p>
+        </div>
+        <div class="mini">
+          <h4>🛍️ Marketplaces</h4>
+          <p>Built to pass Envato quality review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="section" aria-labelledby="work-title">
+    <h2 id="work-title">Featured Work</h2>
+    <p class="lead">A mix of <strong>themes</strong>, <strong>templates</strong> and <strong>live websites</strong>. Filter by type and open demos.</p>
+
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="theme" role="tab">Themes</button>
+      <button class="chip" data-filter="template" role="tab">Templates</button>
+      <button class="chip" data-filter="website" role="tab">Websites</button>
+    </div>
+
+    <div class="grid" id="projects" aria-live="polite">
+      <!-- Sample cards: replace image src/href/text with your projects -->
+      <article class="card" data-type="theme">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui1/800/500" alt="Modern SaaS theme preview"/><span class="pill">Theme</span></div>
+        <div class="body">
+          <h3>NovaSaaS UI Kit</h3>
+          <p>Responsive multipage theme for SaaS startups. 20+ sections, dark mode.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="template">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui2/800/500" alt="Portfolio template preview"/><span class="pill">Template</span></div>
+        <div class="body">
+          <h3>Minimal Portfolio</h3>
+          <p>Clean one-page portfolio for creators. Smooth scroll & sections.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="website">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui3/800/500" alt="Ecommerce site preview"/><span class="pill">Website</span></div>
+        <div class="body">
+          <h3>GlowMart Cosmetics</h3>
+          <p>Custom storefront with cart & checkout. Built with vanilla JS + Stripe.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Site</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case Study</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="theme">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui4/800/500" alt="Agency theme preview"/><span class="pill">Theme</span></div>
+        <div class="body">
+          <h3>AgencyPro</h3>
+          <p>Marketing agency multi-theme with blog and pricing tables.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="template">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui5/800/500" alt="Landing page template preview"/><span class="pill">Template</span></div>
+        <div class="body">
+          <h3>Launch Landing</h3>
+          <p>High-converting landing page with hero, features, social proof.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="website">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui6/800/500" alt="Restaurant website preview"/><span class="pill">Website</span></div>
+        <div class="body">
+          <h3>Bistro Nine</h3>
+          <p>Restaurant site with menu CMS & reservations, optimized for mobile.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Site</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case Study</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="theme">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui7/800/500" alt="Blog theme preview"/><span class="pill">Theme</span></div>
+        <div class="body">
+          <h3>Writerly</h3>
+          <p>Minimal blog theme with Markdown support & instant search.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="template">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui8/800/500" alt="Dashboard template preview"/><span class="pill">Template</span></div>
+        <div class="body">
+          <h3>DashForge</h3>
+          <p>Admin dashboard starter with auth screens & charts-ready layout.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-type="website">
+        <div class="thumb"><img src="https://picsum.photos/seed/ui9/800/500" alt="Education website preview"/><span class="pill">Website</span></div>
+        <div class="body">
+          <h3>LearnSphere</h3>
+          <p>Online courses site with lessons, quizzes, and student dashboard.</p>
+          <div class="actions">
+            <a class="btn primary" href="#" target="_blank" rel="noopener">Live Site</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case Study</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- About / Services -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <h2 id="about-title">About & Services</h2>
+    <div class="about">
+      <div class="panel">
+        <h3>Hi, I'm Ali 👋</h3>
+        <p>I craft performant, accessible websites and marketplace-ready themes. I specialize in clean layouts, responsive design, and developer-friendly documentation that reviewers love.</p>
+        <ul>
+          <li>⭐ 3+ years building themes & custom sites</li>
+          <li>🛠️ HTML, CSS, JS, Bootstrap, Tailwind</li>
+          <li>🧪 Tested for Lighthouse, a11y, and SEO</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What I Deliver</h3>
+        <ul>
+          <li>Theme / template packages with docs</li>
+          <li>Custom websites (landing pages, portfolios, shops)</li>
+          <li>Speed & SEO optimization</li>
+          <li>Long-term maintenance & support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lead">Tell me about your project. I usually reply within 24 hours.</p>
+    <div class="panel">
+      <form class="contact-grid" onsubmit="sendEmail(event)">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" required placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="budget">Budget</label>
+          <input id="budget" name="budget" placeholder="$500 - $2000" />
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" required placeholder="What are you building? Deadlines? Links?"></textarea>
+        </div>
+        <button class="btn primary" type="submit">Send Inquiry</button>
+        <a class="btn" href="https://wa.me/00000000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn" href="mailto:hello@example.com">Email Me</a>
+      </form>
+      <p style="color:var(--muted);margin-top:10px;font-size:14px">* The form opens your email app with a pre-filled message (no backend needed).</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span id="y"></span> Ali — Creative</span>
+      <span>Built with ❤️ — Available for freelance</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Year
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Filter chips
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active')); ch.classList.add('active');
+    const f = ch.dataset.filter;
+    cards.forEach(card => {
+      card.style.display = (f==='all' || card.dataset.type===f) ? 'flex' : 'none';
+    });
+  }));
+
+  // Contact form -> mailto
+  function sendEmail(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const budget = document.getElementById('budget').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const subject = encodeURIComponent('New Project Inquiry — from ' + name);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nBudget: ${budget}\n\nProject Details:\n${message}`);
+    window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+  }
+</script>
+</body>
+</html>
